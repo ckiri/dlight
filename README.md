@@ -33,10 +33,9 @@ transition and re-evaluates at least every 15 minutes so that suspend/resume,
 clock drift and day rollovers cannot leave a stale state behind. It is also
 possible to add positive and negative time offsets to the calculated transition
 times by using `-sunrise-offset` (sunrise) and `-sunset-offset` (sunset).
-Offsets have to be specified in minutes: `-sunrise-offset +30` offsets the
-`-sunrise-command` by 30 minutes after the calculated sunrise, while
-`-sunset-offset -30` executes the `-sunset-command` 30 minutes before the
-calculated sunset.
+`-sunrise-offset=30m` offsets the `-sunrise-command` by 30 minutes after the
+calculated sunrise, while `-sunset-offset=-30m` executes the `-sunset-command`
+30 minutes before the calculated sunset.
 
 Here is a concrete example of commands, offsets and matching command execution
 at start:
@@ -44,9 +43,9 @@ at start:
     daylightd \
         -location 52.52:13.405 \
         -sunrise-command 'switch_scheme.sh --light' \
-        -sunrise-offset 30 \
+        -sunrise-offset=30m \
         -sunset-command 'switch_scheme.sh --dark' \
-        -sunset-offset -30 \
+        -sunset-offset=-30m \
         -at-start
 
 ### Wrapper
@@ -56,9 +55,11 @@ Wrapper usage:
     daylight -location 52.52:13.405
 
 The wrapper on the other hand does not execute commands. It soley outputs the
-calculated data. It is called wrapper because it exposes the `internal/sun`
-module. Running the wrapper with just the location coordinates
-gives you a human readable output:
+calculated data. It is called wrapper because it exposes the results of the
+`internal/sun` module. This module uses low precision NOAA/Greadl-formular for
+calculation, which is good for about a minute of precision resulution. Running
+the wrapper with just the location coordinates gives you a human readable
+output:
 
     sunrise:  07:58
     sunset:   16:28
@@ -144,15 +145,18 @@ systems current time zone.
 
 ## Build
 
-Go version `1.27.4` is required.
+Prerequisites: 
+- Go `>=1.27.4`
+- Make
+
 Build the wrapper and daemon by running:
 
     git clone https://git.ckiri.com/cmk/daylight.git
     cd daylight
-    go build -o daylight ./cmd/daylight
-    go build -o daylightd ./cmd/daylightd
+    make install
 
 ## Help
 
 All options for both the wrapper and daemon can be optained by running each
-programm with the `-help`-flag.
+programm with the `-h`-flag. There are also man pages for both daylight (`man
+daylight`) and daylightd (`man daylightd`).
