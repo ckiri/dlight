@@ -1,0 +1,80 @@
+.TH DAYLIGHTD 1 daylightd\-v@VERSION@
+.SH NAME
+daylightd \- a daemon that runs commands at dawn and dusk
+.SH SYNOPSIS
+.B daylightd
+\fR[\fB\-location\fR \fILAT\fB:\fILON\fR] [\fIOPTIONS\fR...]
+.SH DESCRIPTION
+.B daylightd
+is the daemon of daylight project for Linux systems. The daemon
+runs specified commands at dawn and dusk. It uses low-precision
+NOAA/Greadl-formular to determine the suns position to calculate 
+the transition times for sunrise and sunset.
+.SH OPTIONS
+.TP
+.B \-h
+Display help message, then exits.
+.TP
+.B \-v
+Prints version information, then exits.
+.TP
+.B \-location \fILAT\fB:\fILON\fR
+Your current location, in degrees, given as floating point numbers, towards
+north and east, with negative numbers representing south and west, repectivly.
+
+This flag is required.
+.TP
+.B \-time-zone \fIAREA/TZNAME\fR
+Your current time zone, as a valid IANA entry, given as string. Overrides the
+systems default time zone.
+
+This flag is optional, defaults to the systems time zone.
+.TP
+.B \-command \fR"\fICOMMAND\fR"
+Specify a command that is run at both transitions (sunrise/sunset).
+.TP
+.B \-sunrise-command \fR"\fICOMMAND\fR"
+Specify a command that is run at sunrise.
+.TP
+.B \-sunset-command \fR"\fICOMMAND\fR"
+Specify a command that is run at sunset.
+.TP
+.B \-sunrise-offset=\fITIME\fR
+Specify a time offset for the sunrise command. The valid range is [-12h, 12h].
+Use postfix m for minutes, s for seconds.
+.TP
+.B \-sunset-offset=\fITIME\fR
+Specify a time offset fot the sunset command. The valid range is [-12h, 12h].
+Use postfix m for minutes, s for seconds.
+.TP
+.B \-at-start
+Matching commands are run at the start of the daemon, not waiting for the
+transition.
+.TP
+.B \-verbose
+Enables debug logging to stderr.
+.SH EXAMPLE
+Example for Berlin, Germany:
+.IP
+\fB\fR daylight \\
+    \-location 52.52:13.405 \\
+    \-sunrise-command "notify-send 'Sunrise'" \\
+    \-sunrise-offset=-5m \\
+    \-sunset-command "notify-send 'Sunset'"
+.PP
+.SH SEE ALSO
+.BR daylight (1)
+.SH AUTHOR
+.B daylightd
+is written and maintained by Chris Kiriakou <c@ckiri.com>.
+.PP
+Both
+.B daylightd
+and this manual page are reloeased under the MIT License.
+.SH ISSUES
+.B daylightd
+does not properly handle polar conditions yet.
+.SH BUGS
+Please report bugs to <c@ckiri.com>.
+
+

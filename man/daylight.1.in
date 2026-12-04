@@ -1,0 +1,70 @@
+.TH DAYLIGHT 1 daylight\-v@VERSION@
+.SH NAME
+daylight \- show times for sunset and sunrise as well as the current state
+.SH SYNOPSIS
+.B daylight
+\fR[\fB\-location\fR \fILAT\fB:\fILON\fR] [\fIOPTIONS\fR...]
+.SH DESCRIPTION
+.B daylight
+is the wrapper of daylight project for Linux systems. The wrapper
+exposes results of the internal sun position calculation
+(NOAA/Greadl-formular). It prints the sunrise and sunset times of a given
+location and also shows the current state which is either day or night.
+.P
+Output can be in a human readable format (default) or machine parsable structured
+json.
+.P
+By specifying a single value flag it is also possible to optain this
+single value only.
+.SH OPTIONS
+.TP
+.B \-h
+Display help message, then exits.
+.TP
+.B \-v
+Prints version information, then exits.
+.TP
+.B \-location \fILAT\fB:\fILON\fR
+Your current location, in degrees, given as floating point numbers, towards
+north and east, with negative numbers representing south and west, repectivly.
+
+This flag is required.
+.TP
+.B \-time-zone \fIAREA/TZNAME\fR
+Your current time zone, as a valid IANA entry, given as string. Overrides the
+systems default time zone.
+
+This flag is optional, defaults to the systems time zone.
+.TP
+.B \-state
+Prints current state (day/night), then exits.
+.TP
+.B \-sunrise
+Prints sunrise time for current day, then exits.
+.TP
+.B \-sunset
+Prints sunset time for current day, then exits.
+.TP
+.B \-json
+Prints all data (state, sunset and sunrise) as json-formatted output, then
+exits.
+.TP
+.B \-verbose
+Enables logging to sdterr.
+.SH EXAMPLE
+Example for Berlin, Germany:
+.IP
+\fB\fR daylight \-location 52.52:13.405
+.PP
+.SH SEE ALSO
+.BR daylightd (1)
+.SH AUTHOR
+.B daylight
+is written and maintained by Chris Kiriakou <c@ckiri.com>.
+.SH ISSUES
+.B daylight
+does not properly display polar conditions yet.
+.SH BUGS
+Please report bugs to <c@ckiri.com>.
+
+
