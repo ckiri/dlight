@@ -15,9 +15,9 @@ import (
 
 	_ "time/tzdata" // import for selfcontained binary; can be removed
 
-	"daylight/internal/sun"
-	"daylight/internal/types"
-	"daylight/internal/version"
+	"dlight/internal/sun"
+	"dlight/internal/types"
+	"dlight/internal/version"
 )
 
 const (
