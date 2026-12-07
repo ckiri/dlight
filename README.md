@@ -1,8 +1,8 @@
-# Daylight
+# Dlight
 
-Daylight calculates the sunrise and sunset times of a given location. It
-consists of two parts: The wrapper daylight which outputs data to
-stdout and the daemon daylightd which runs commands at sunrise and sunset.
+Dlight calculates the sunrise and sunset times of a given location. It
+consists of two parts: The wrapper dlight which outputs data to
+stdout and the daemon dlightd which runs commands at sunrise and sunset.
 
 ## Usage
 
@@ -10,7 +10,7 @@ stdout and the daemon daylightd which runs commands at sunrise and sunset.
 
 Daemon usage (pretty useful if you're a vampire):
 
-    daylightd \
+    dlightd \
         -location 52.52:13.405 \
         -sunrise-command "notify-send 'Sunrise: Hide in the dark!'" \
         -sunset-command "notify-send 'Sunset: Time to hunt!'"
@@ -28,7 +28,7 @@ calculated sunrise, while `-sunset-offset=-30m` executes the `-sunset-command`
 Here is a concrete example of commands, offsets and matching command execution
 at start:
 
-    daylightd \
+    dlightd \
         -location 52.52:13.405 \
         -sunrise-command 'switch_scheme.sh --light' \
         -sunrise-offset=30m \
@@ -40,7 +40,7 @@ at start:
 
 Wrapper usage:
 
-    daylight -location 52.52:13.405
+    dlight -location 52.52:13.405
 
 The wrapper on the other hand does not execute commands. It soley outputs the
 calculated data. It is called wrapper because it exposes the results of the
@@ -74,12 +74,12 @@ Prerequisites:
 
 Build the wrapper and daemon by running:
 
-    git clone https://git.ckiri.com/cmk/daylight.git
-    cd daylight
+    git clone https://git.ckiri.com/cmk/dlight.git
+    cd dlight
     make install
 
 ## Help
 
 All options for both the wrapper and daemon can be optained by running each
-programm with the `-h`-flag. There are also man pages for both daylight
-daylight and daylightd.
+programm with the `-h`-flag. There are also man pages for both dlight
+dlight and dlightd.

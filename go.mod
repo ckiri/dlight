@@ -1,3 +1,3 @@
-module daylight
+module dlight
 
 go 1.27.4

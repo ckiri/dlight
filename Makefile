@@ -2,42 +2,42 @@ VERSION   = 0.1.0
 PREFIX    ?= ~/.local
 DESTDIR   =
 GO        ?= go
-MAN1      = man/daylight.1 man/daylightd.1
+MAN1      = man/dlight.1 man/dlightd.1
 MANPREFIX = $(PREFIX)/share/man/man1
 BINDIR    = $(PREFIX)/bin
 
-all: daylight daylightd $(MAN1)
+all: dlight dlightd $(MAN1)
 
-man/daylight.1: man/daylight.1.in Makefile
-	sed -e 's/@VERSION@/$(VERSION)/g' man/daylight.1.in > man/daylight.1
+man/dlight.1: man/dlight.1.in Makefile
+	sed -e 's/@VERSION@/$(VERSION)/g' man/dlight.1.in > man/dlight.1
 
-man/daylightd.1: man/daylightd.1.in Makefile
-	sed -e 's/@VERSION@/$(VERSION)/g' man/daylightd.1.in > man/daylightd.1
+man/dlightd.1: man/dlightd.1.in Makefile
+	sed -e 's/@VERSION@/$(VERSION)/g' man/dlightd.1.in > man/dlightd.1
 
-daylight:
-	$(GO) build -ldflags "-X daylight/internal/version.Version=$(VERSION)" -o daylight ./cmd/daylight
+dlight:
+	$(GO) build -ldflags "-X dlight/internal/version.Version=$(VERSION)" -o dlight ./cmd/dlight
 
-daylightd:
-	$(GO) build -ldflags "-X daylight/internal/version.Version=$(VERSION)" -o daylightd ./cmd/daylightd
+dlightd:
+	$(GO) build -ldflags "-X dlight/internal/version.Version=$(VERSION)" -o dlightd ./cmd/dlightd
 
 install: all
 	mkdir -p $(DESTDIR)$(BINDIR)
 	mkdir -p $(DESTDIR)$(MANPREFIX)
-	cp daylight $(DESTDIR)$(BINDIR)/daylight
-	cp daylightd $(DESTDIR)$(BINDIR)/daylightd
-	cp man/daylight.1 $(DESTDIR)$(MANPREFIX)/daylight.1
-	cp man/daylightd.1 $(DESTDIR)$(MANPREFIX)/daylightd.1
-	chmod 755 $(DESTDIR)$(BINDIR)/daylight
-	chmod 755 $(DESTDIR)$(BINDIR)/daylightd
-	chmod 644 $(DESTDIR)$(MANPREFIX)/daylight.1
-	chmod 644 $(DESTDIR)$(MANPREFIX)/daylightd.1
+	cp dlight $(DESTDIR)$(BINDIR)/dlight
+	cp dlightd $(DESTDIR)$(BINDIR)/dlightd
+	cp man/dlight.1 $(DESTDIR)$(MANPREFIX)/dlight.1
+	cp man/dlightd.1 $(DESTDIR)$(MANPREFIX)/dlightd.1
+	chmod 755 $(DESTDIR)$(BINDIR)/dlight
+	chmod 755 $(DESTDIR)$(BINDIR)/dlightd
+	chmod 644 $(DESTDIR)$(MANPREFIX)/dlight.1
+	chmod 644 $(DESTDIR)$(MANPREFIX)/dlightd.1
 
 uninstall: clean
-	rm -f $(DESTDIR)$(BINDIR)/daylight
-	rm -f $(DESTDIR)$(BINDIR)/daylightd
-	rm -f $(DESTDIR)$(MANPREFIX)/daylight.1
-	rm -f $(DESTDIR)$(MANPREFIX)/daylightd.1
+	rm -f $(DESTDIR)$(BINDIR)/dlight
+	rm -f $(DESTDIR)$(BINDIR)/dlightd
+	rm -f $(DESTDIR)$(MANPREFIX)/dlight.1
+	rm -f $(DESTDIR)$(MANPREFIX)/dlightd.1
 
 clean:
-	rm -f daylight daylightd
-	rm -f man/daylight.1 man/daylightd.1
+	rm -f dlight dlightd
+	rm -f man/dlight.1 man/dlightd.1

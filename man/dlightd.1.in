@@ -1,12 +1,12 @@
-.TH DAYLIGHTD 1 daylightd\-v@VERSION@
+.TH DLIGHTD 1 dlightd\-v@VERSION@
 .SH NAME
-daylightd \- a daemon that runs commands at dawn and dusk
+dlightd \- a daemon that runs commands at dawn and dusk
 .SH SYNOPSIS
-.B daylightd
+.B dlightd
 \fR[\fB\-location\fR \fILAT\fB:\fILON\fR] [\fIOPTIONS\fR...]
 .SH DESCRIPTION
-.B daylightd
-is the daemon of daylight project for Linux systems. The daemon
+.B dlightd
+is the daemon of dlight project for Linux systems. The daemon
 runs specified commands at dawn and dusk. It uses low-precision
 NOAA/GRAD-formular to determine the suns position to calculate
 the transition times for sunrise and sunset.
@@ -56,23 +56,23 @@ Enables debug logging to stderr.
 .SH EXAMPLE
 Example for Berlin, Germany:
 .IP
-\fB\fR daylight \\
+\fB\fR dlight \\
     \-location 52.52:13.405 \\
     \-sunrise-command "notify-send 'Sunrise'" \\
     \-sunrise-offset=-5m \\
     \-sunset-command "notify-send 'Sunset'"
 .PP
 .SH SEE ALSO
-.BR daylight (1)
+.BR dlight (1)
 .SH AUTHOR
-.B daylightd
+.B dlightd
 is written and maintained by Chris Kiriakou <c@ckiri.com>.
 .PP
 Both
-.B daylightd
+.B dlightd
 and this manual page are reloeased under the MIT License.
 .SH ISSUES
-.B daylightd
+.B dlightd
 does not properly handle polar conditions yet.
 .SH BUGS
 Please report bugs to <c@ckiri.com>.

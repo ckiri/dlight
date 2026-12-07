@@ -1,12 +1,12 @@
-.TH DAYLIGHT 1 daylight\-v@VERSION@
+.TH DLIGHT 1 dlight\-v@VERSION@
 .SH NAME
-daylight \- show times for sunset and sunrise as well as the current state
+dlight \- show times for sunset and sunrise as well as the current state
 .SH SYNOPSIS
-.B daylight
+.B dlight
 \fR[\fB\-location\fR \fILAT\fB:\fILON\fR] [\fIOPTIONS\fR...]
 .SH DESCRIPTION
-.B daylight
-is the wrapper of daylight project for Linux systems. The wrapper
+.B dlight
+is the wrapper of dlight project for Linux systems. The wrapper
 exposes results of the internal sun position calculation
 NOAA/GRAD-formular. It prints the sunrise and sunset times of a given
 location and also shows the current state which is either day or night.
@@ -54,15 +54,15 @@ Enables logging to sdterr.
 .SH EXAMPLE
 Example for Berlin, Germany:
 .IP
-\fB\fR daylight \-location 52.52:13.405
+\fB\fR dlight \-location 52.52:13.405
 .PP
 .SH SEE ALSO
-.BR daylightd (1)
+.BR dlightd (1)
 .SH AUTHOR
-.B daylight
+.B dlight
 is written and maintained by Chris Kiriakou <c@ckiri.com>.
 .SH ISSUES
-.B daylight
+.B dlight
 does not properly display polar conditions yet.
 .SH BUGS
 Please report bugs to <c@ckiri.com>.
