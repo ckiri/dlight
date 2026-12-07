@@ -56,7 +56,7 @@ Wrapper usage:
 
 The wrapper on the other hand does not execute commands. It soley outputs the
 calculated data. It is called wrapper because it exposes the results of the
-`internal/sun` module. This module uses low precision NOAA/Greadl-formular for
+`internal/sun` module. This module uses low precision NOAA/GRAD-formular for
 calculation, which is good for about a minute of precision resulution. Running
 the wrapper with just the location coordinates gives you a human readable
 output:

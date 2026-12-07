@@ -8,7 +8,7 @@ daylight \- show times for sunset and sunrise as well as the current state
 .B daylight
 is the wrapper of daylight project for Linux systems. The wrapper
 exposes results of the internal sun position calculation
-(NOAA/Greadl-formular). It prints the sunrise and sunset times of a given
+NOAA/GRAD-formular. It prints the sunrise and sunset times of a given
 location and also shows the current state which is either day or night.
 .P
 Output can be in a human readable format (default) or machine parsable structured

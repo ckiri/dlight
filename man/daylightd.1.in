@@ -8,7 +8,7 @@ daylightd \- a daemon that runs commands at dawn and dusk
 .B daylightd
 is the daemon of daylight project for Linux systems. The daemon
 runs specified commands at dawn and dusk. It uses low-precision
-NOAA/Greadl-formular to determine the suns position to calculate 
+NOAA/GRAD-formular to determine the suns position to calculate
 the transition times for sunrise and sunset.
 .SH OPTIONS
 .TP

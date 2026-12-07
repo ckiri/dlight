@@ -13,8 +13,7 @@ const (
 
 var j2000 = time.Date(2000, 1, 1, 12, 0, 0, 0, time.UTC)
 
-// RiseSet returns local sunrise and sunset using the low-precision NOAA solar equations (good to
-// about a minute)
+// RiseSet returns local sunrise and sunset
 func RiseSet(t time.Time, lat, lon float64, loc *time.Location) (rise, set time.Time, polar string, ok bool) {
 	// anchor the solar calculations at local noon of the given day
 	localNoon := time.Date(t.In(loc).Year(), t.In(loc).Month(), t.In(loc).Day(), 12, 0, 0, 0, loc)
